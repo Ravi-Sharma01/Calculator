@@ -8,8 +8,9 @@ function strToArr(expresion){
     for(let i=0; i<displayData.length; i++){
 
         char = expresion[i];
-        if(char == '0' || char == '1' || char == '2' || char == '3' || char == '4' 
-            || char == '5' || char == '6' || char == '7' || char == '8'|| char == '9' ){
+        if(char == '0' || char == '1' || char == '2' || char == '3' || char == '4' ||
+           char == '5' || char == '6' || char == '7' || char == '8'|| char == '9' ||
+            char =='.'){
             if(symbolStr != ''){
                 if(newArr[position] = symbolStr)position++; //if array insert value then position increased by one
                 symbolStr="";
@@ -82,6 +83,7 @@ function calculation(arr){
     return result.toString();
 }
 
+//button event(mouse event)
 var buttons = document.querySelectorAll('button');
 var display = document.querySelector('.calc-display');
 var displayData ="";
@@ -108,3 +110,42 @@ buttons.forEach(button=>{
         }
     });
 });
+
+//keyboard press event
+document.addEventListener('keydown',(event)=>{
+    console.log(event);
+    let value = event.key;
+    if(!isNaN(value)){
+        displayData += value;
+        
+    }
+    else if(value =='+' ||value =='-' ||value =='*' ||value =='/' ||value =='%' ){
+        displayData += value =="/"?"÷":value;
+        
+
+        // if(value == '/'){
+        //     value = '÷';
+        // }
+        // displayData += value;
+        // display.value = displayData;
+    }
+    else if(value == 'Backspace'){
+        displayData = displayData.slice(0, -1);
+      
+    }
+    else if(value == 'Enter'){
+        var newArr = strToArr(displayData);
+        displayData = calculation(newArr);
+       
+
+    }else if(value == "Escape"){
+        displayData ="";
+       
+        
+    }
+    else if (key === ".") {
+        displayData += ".";
+    }
+    display.value = displayData;
+});
+
