@@ -1,0 +1,29 @@
+ body {
+      background-color: #f2f4f7;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calculator {
+      width: 320px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .calc-display {
+      height: 70px;
+      font-size: 1.8rem;
+      text-align: right;
+      padding-right: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      height: 55px;
+      font-size: 1.2rem;
+    }
